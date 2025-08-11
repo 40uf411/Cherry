@@ -1,0 +1,64 @@
+pipeline:
+  name: demo_microstructure
+  random_state: 42
+  cache: auto
+  strict: true
+  outputs_dir: runs/demo
+
+inputs:
+  dataset_path: data/sample.npz
+
+graph:
+  - id: 01_load
+    kind: load
+    fn: loader_npz                      # small loader registry (or custom)
+    params: {path: ${inputs.dataset_path}}   # env/vars allowed
+    outputs: {array: raw}
+
+  - id: 02_clip
+    kind: process
+    fn: intensity_percentile_clipping
+    inputs: [raw]
+    params: {pmin: 1, pmax: 99, rescale_to: [0,1]}
+    requires: {spatial_dim: [2,3]}
+    outputs: {array: clipped}
+
+  - id: 03_gauss
+    kind: process
+    fn: filtering_gaussian
+    inputs: [clipped]
+    params: {sigma: 1.0, per_channel: true}
+    outputs: {array: smooth}
+
+  - id: 04_thresh
+    kind: process
+    fn: thresholding_multi_level
+    inputs: [smooth]
+    params: {n_classes: 3}
+    requires: {spatial_dim: [2,3]}
+    outputs: {array: labels}
+
+  - id: 05_s2
+    kind: analyze
+    fn: two_point_correlation
+    inputs: [labels]
+    params: {phase: 1, bins: 64}
+    outputs: {table: s2}
+
+  - id: 06_plot_s2
+    kind: visualize
+    fn: plot_line
+    inputs: [s2]
+    params:
+      x_label: r
+      y_label: S2
+      save_path: figures/s2.png
+    outputs: {figure: s2_fig}
+
+sweep:
+  - node: 03_gauss
+    grid:
+      sigma: [0.5, 1.0, 1.5]
+  - node: 04_thresh
+    grid:
+      n_classes: [2, 3]

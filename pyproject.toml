@@ -1,0 +1,43 @@
+[project]
+name = "cherry"
+version = "0.1.0"
+description = "Cherry — strict, reproducible microstructure pipelines with DAG + sweeps"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Cherry Contributors" }]
+
+dependencies = [
+    "numpy>=1.23",
+    "PyYAML>=6.0",
+    "pydantic>=1.10,<2.0",
+    "typer[all]>=0.9",
+    "click>=8.1",
+    "zarr>=2.16",
+    "numcodecs>=0.11",
+    "tifffile>=2023.8.30",
+    "scipy>=1.10",
+    "scikit-image>=0.21",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.7",
+    "porespy>=2.3",
+    "graphviz>=0.20.1",
+]
+
+[project.scripts]
+cherry-cli = "cherry.cli:main"
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["cherry", "pipelines"]

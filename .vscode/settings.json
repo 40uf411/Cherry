@@ -1,0 +1,6 @@
+{
+    "yaml.schemas": {
+        "file:///c%3A/Users/aaouf/.vscode/extensions/atlassian.atlascode-3.0.9/resources/schemas/pipelines-schema.json": "bitbucket-pipelines.yml",
+        "https://www.schemastore.org/sourcehut-build-0.65.0.json": "file:///c%3A/Users/aaouf/OneDrive%20-%20Studiecentrum%20voor%20Kernenergie/Desktop/workspace/CherryMSA/new/example.yaml"
+    }
+}
